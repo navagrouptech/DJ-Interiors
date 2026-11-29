@@ -8,13 +8,170 @@
   <title>DJ Interiors | Design • Plan • Transform</title>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (sessionStorage.getItem('dj_intro_played') === '1' || reduced) {
+          document.documentElement.classList.add('intro-skipped');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html.intro-skipped .intro-overlay { display: none !important; }
+  </style>
 </head>
 <body>
+  <!-- A. Opening Screen: Cinematic DJ Interiors Logo Intro -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-label="DJ Interiors welcome animation" aria-modal="true">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-stage">
+      <svg class="intro-logo-svg" viewBox="285 95 445 585" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <!-- Champagne Gold Metallic Gradients -->
+          <linearGradient id="introGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#DFBF6E" />
+            <stop offset="28%" stop-color="#EBCA79" />
+            <stop offset="58%" stop-color="#CFA952" />
+            <stop offset="85%" stop-color="#B38839" />
+            <stop offset="100%" stop-color="#C89E4A" />
+          </linearGradient>
+
+          <linearGradient id="introGoldBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F6DF9F" stop-opacity="0.72" />
+            <stop offset="50%" stop-color="#E5C270" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#9A7228" stop-opacity="0.45" />
+          </linearGradient>
+
+          <linearGradient id="introGoldShine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0" />
+            <stop offset="45%" stop-color="#FFF7DC" stop-opacity="0.75" />
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#FFF7DC" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="introSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F5DF9D" stop-opacity="0" />
+            <stop offset="50%" stop-color="#FFF8E1" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#F5DF9D" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Exact Gold House + Lower D-Arc Silhouette -->
+          <path id="goldHouseShape" d="M 506 110 L 310 236 L 310 653 L 425 653 C 538 653 618 576 618 463 L 561 463 C 561 542 504 598 425 598 L 365 598 L 365 264 L 506 173 L 701 298 L 701 236 Z" />
+
+          <clipPath id="goldShapeClip">
+            <use href="#goldHouseShape" />
+          </clipPath>
+
+          <!-- Mask for Scene 3 Charcoal DJ Monogram -->
+          <mask id="djRevealMask">
+            <rect class="intro-dj-mask-rect" x="285" y="95" width="445" height="585" fill="#FFFFFF" />
+          </mask>
+
+          <!-- Clip for Scene 6 Final Golden Light Sweep -->
+          <clipPath id="fullLogoClip">
+            <use href="#goldHouseShape" />
+            <path d="M 379 265 L 435 265 C 546 265 617 340 617 448 L 561 448 C 561 372 509 320 435 320 L 379 320 Z" />
+            <path d="M 645 281 L 701 317 L 701 515 C 701 616 632 668 525 666 L 508 658 L 536 616 C 602 618 645 582 645 515 Z" />
+            <rect x="416" y="407" width="42" height="42" />
+            <rect x="468" y="407" width="42" height="42" />
+            <rect x="416" y="459" width="42" height="42" />
+            <rect x="468" y="459" width="42" height="42" />
+          </clipPath>
+        </defs>
+
+        <!-- Scene 2: Champagne-Gold House Outline (Stroke Draw + Exact Fill) -->
+        <g clip-path="url(#goldShapeClip)">
+          <path class="intro-stroke-left"
+                d="M 508 141 L 337 251 L 337 626 L 425 626 C 522 626 590 558 590 462"
+                fill="none"
+                stroke="#D4AF5A"
+                stroke-width="64"
+                stroke-linecap="square"
+                stroke-linejoin="miter" />
+          <path class="intro-stroke-right"
+                d="M 504 141 L 703 268"
+                fill="none"
+                stroke="#C9A048"
+                stroke-width="64"
+                stroke-linecap="butt" />
+          <use class="intro-gold-fill" href="#goldHouseShape" fill="url(#introGoldMain)" />
+          <path class="intro-gold-bevel"
+                d="M 506 113 L 313 238 L 313 650 L 425 650 C 536 650 614 574 615 466 L 564 466 C 563 544 506 601 425 601 L 362 601 L 362 262 L 506 170 L 698 293 L 698 238 Z"
+                fill="none"
+                stroke="url(#introGoldBevel)"
+                stroke-width="3" />
+          <!-- Scene 3: Subtle Metallic Gold Shine -->
+          <rect class="intro-gold-shine" x="250" y="90" width="170" height="600" transform="skewX(-22)" fill="url(#introGoldShine)" />
+        </g>
+
+        <!-- Scene 3: Charcoal DJ Monogram (Geometric Mask Reveal) -->
+        <g class="intro-dj-group" mask="url(#djRevealMask)">
+          <path fill="#444341" d="M 379 265 L 435 265 C 546 265 617 340 617 448 L 561 448 C 561 372 509 320 435 320 L 379 320 Z" />
+          <path fill="#444341" d="M 645 281 L 701 317 L 701 515 C 701 616 632 668 525 666 L 508 658 L 536 616 C 602 618 645 582 645 515 Z" />
+        </g>
+
+        <!-- Scene 4: Four Teal Window Squares -->
+        <g fill="#1F6D6F">
+          <rect class="intro-window intro-window-1" x="416" y="407" width="42" height="42" />
+          <rect class="intro-window intro-window-2" x="468" y="407" width="42" height="42" />
+          <rect class="intro-window intro-window-3" x="416" y="459" width="42" height="42" />
+          <rect class="intro-window intro-window-4" x="468" y="459" width="42" height="42" />
+        </g>
+
+        <!-- Scene 6: Subtle Final Golden Light Sweep -->
+        <g clip-path="url(#fullLogoClip)">
+          <rect class="intro-light-sweep" x="240" y="80" width="180" height="620" transform="skewX(-24)" fill="url(#introSweepGrad)" />
+        </g>
+      </svg>
+
+      <!-- Scene 5: INTERIORS Typography -->
+      <div class="intro-wordmark" aria-label="INTERIORS">
+        <span class="intro-letter">I</span><span class="intro-letter">N</span><span class="intro-letter">T</span><span class="intro-letter">E</span><span class="intro-letter">R</span><span class="intro-letter">I</span><span class="intro-letter">O</span><span class="intro-letter">R</span><span class="intro-letter">S</span>
+      </div>
+    </div>
+  </div>
+
   <div class="topline"></div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="DJ Interiors home">
-      <img src="assets/dj-interiors-logo.png" alt="DJ Interiors logo">
-      <span class="brand-name">DJ <b>INTERIORS</b></span>
+      <!-- B. Homepage Header Horizontal Lockup with Subtle Continuous Sheen -->
+      <span class="brand-lockup" aria-hidden="true">
+        <svg class="header-logo-svg" viewBox="285 95 445 585" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hdrGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#DFBF6E" />
+              <stop offset="30%" stop-color="#EBCA79" />
+              <stop offset="65%" stop-color="#C9A048" />
+              <stop offset="100%" stop-color="#B38839" />
+            </linearGradient>
+            <linearGradient id="hdrGoldSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0" />
+              <stop offset="50%" stop-color="#FFF9E6" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#FFF7DC" stop-opacity="0" />
+            </linearGradient>
+            <path id="hdrGoldShape" d="M 506 110 L 310 236 L 310 653 L 425 653 C 538 653 618 576 618 463 L 561 463 C 561 542 504 598 425 598 L 365 598 L 365 264 L 506 173 L 701 298 L 701 236 Z" />
+            <clipPath id="hdrGoldClip">
+              <use href="#hdrGoldShape" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hdrGoldClip)">
+            <use href="#hdrGoldShape" fill="url(#hdrGoldMain)" />
+            <rect class="header-gold-sheen" x="250" y="90" width="160" height="600" transform="skewX(-22)" fill="url(#hdrGoldSheen)" />
+          </g>
+          <path fill="#444341" d="M 379 265 L 435 265 C 546 265 617 340 617 448 L 561 448 C 561 372 509 320 435 320 L 379 320 Z" />
+          <path fill="#444341" d="M 645 281 L 701 317 L 701 515 C 701 616 632 668 525 666 L 508 658 L 536 616 C 602 618 645 582 645 515 Z" />
+          <g fill="#1F6D6F">
+            <rect x="416" y="407" width="42" height="42" />
+            <rect x="468" y="407" width="42" height="42" />
+            <rect x="416" y="459" width="42" height="42" />
+            <rect x="468" y="459" width="42" height="42" />
+          </g>
+        </svg>
+        <span class="brand-lockup-text">INTERIORS</span>
+      </span>
     </a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -140,7 +297,42 @@
   </main>
 
   <footer class="footer">
-    <a class="footer-brand" href="#top"><img src="assets/dj-interiors-logo.png" alt=""><span>DJ <b>INTERIORS</b></span></a>
+    <a class="footer-brand" href="#top" aria-label="DJ Interiors home">
+      <span class="brand-lockup brand-lockup-footer" aria-hidden="true">
+        <svg class="header-logo-svg" viewBox="285 95 445 585" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ftrGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#DFBF6E" />
+              <stop offset="30%" stop-color="#EBCA79" />
+              <stop offset="65%" stop-color="#C9A048" />
+              <stop offset="100%" stop-color="#B38839" />
+            </linearGradient>
+            <linearGradient id="ftrGoldSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0" />
+              <stop offset="50%" stop-color="#FFF9E6" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#FFF7DC" stop-opacity="0" />
+            </linearGradient>
+            <path id="ftrGoldShape" d="M 506 110 L 310 236 L 310 653 L 425 653 C 538 653 618 576 618 463 L 561 463 C 561 542 504 598 425 598 L 365 598 L 365 264 L 506 173 L 701 298 L 701 236 Z" />
+            <clipPath id="ftrGoldClip">
+              <use href="#ftrGoldShape" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#ftrGoldClip)">
+            <use href="#ftrGoldShape" fill="url(#ftrGoldMain)" />
+            <rect class="header-gold-sheen" x="250" y="90" width="160" height="600" transform="skewX(-22)" fill="url(#ftrGoldSheen)" />
+          </g>
+          <path fill="#444341" d="M 379 265 L 435 265 C 546 265 617 340 617 448 L 561 448 C 561 372 509 320 435 320 L 379 320 Z" />
+          <path fill="#444341" d="M 645 281 L 701 317 L 701 515 C 701 616 632 668 525 666 L 508 658 L 536 616 C 602 618 645 582 645 515 Z" />
+          <g fill="#1F6D6F">
+            <rect x="416" y="407" width="42" height="42" />
+            <rect x="468" y="407" width="42" height="42" />
+            <rect x="416" y="459" width="42" height="42" />
+            <rect x="468" y="459" width="42" height="42" />
+          </g>
+        </svg>
+        <span class="brand-lockup-text">INTERIORS</span>
+      </span>
+    </a>
     <p>DESIGN <i>•</i> PLAN <i>•</i> TRANSFORM</p>
     <a class="footer-call" href="tel:+919505665222">Call Us <span>↗</span></a>
     <div class="footer-bottom"><span>© <span id="year"></span> DJ Interiors. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
